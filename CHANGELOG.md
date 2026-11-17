@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- A template reads the resource's links as `$_link['<rel>']['href']` and `['title']` (`<a href="{{h $_link['next']['href'] }}">`), the strings HAL `_links` carries. A rel the resource does not link throws `LinkException`, also through `??`; `isset($_link['<rel>'])` is true for every rel
+
+### Changed
+
+- `QiqRenderer` takes `BEAR\Resource\HalLinker`, which `ResourceModule` binds, and requires `bear/resource` ^1.36
+
 ## [2.1.3] - 2026-11-23
 
 ### Fixed

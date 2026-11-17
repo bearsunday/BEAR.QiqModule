@@ -11,7 +11,7 @@
     "require": {
         "php": "^8.2",
         "qiq/qiq": "^3.0",
-        "bear/resource": "^1.16",
+        "bear/resource": "^1.36",
         "bear/sunday": "^1.9",
         "bear/app-meta": "^1.13",
         "ray/di": "^2.17",

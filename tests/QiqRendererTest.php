@@ -22,7 +22,7 @@ class QiqRendererTest extends TestCase
     protected function setUp(): void
     {
         $qiqTemplateDir = dirname(__DIR__) . '/tests/Fake/templates';
-        $this->module = new QiqModule($qiqTemplateDir);
+        $this->module = new QiqModule($qiqTemplateDir, new FakeHalLinkerModule());
         parent::setUp();
     }
 
