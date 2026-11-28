@@ -71,7 +71,7 @@ class QiqProdModuleCachePathTest extends TestCase
     private function module(string $cachePath): FakeAppMetaModule
     {
         set_error_handler(static fn (): bool => true, E_USER_DEPRECATED);
-        $prodModule = new QiqProdModule($cachePath, new QiqModule($this->baseDir . '/var/templates'));
+        $prodModule = new QiqProdModule($cachePath, new QiqModule($this->baseDir . '/var/templates', new FakeHalLinkerModule()));
         restore_error_handler();
 
         return new FakeAppMetaModule($this->baseDir, $prodModule);

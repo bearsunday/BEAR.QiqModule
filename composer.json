@@ -11,7 +11,7 @@
     "require": {
         "php": "^8.2",
         "qiq/qiq": "^3.0",
-        "bear/resource": "^1.16",
+        "bear/resource": "^1.36",
         "bear/sunday": "^1.9",
         "bear/app-meta": "^1.13",
         "ray/di": "^2.17",
@@ -53,6 +53,7 @@
         "cs": "./vendor/bin/phpcs",
         "cs-fix": "./vendor/bin/phpcbf src tests",
         "metrics": "./vendor/bin/phpmetrics --report-html=build/metrics --exclude=Exception src",
+        "phpmd": "./vendor/bin/phpmd analyze src --format text --ruleset ./phpmd.xml",
         "clean": [
             "./vendor/bin/phpstan clear-result-cache",
             "./vendor/bin/psalm --clear-cache"
@@ -86,6 +87,7 @@
         "clean": "Delete tmp files",
         "sa": "Run static analysis",
         "metrics": "Build metrics report",
+        "phpmd": "Run PHP Mess Detector",
         "tests": "Run tests and quality checks",
         "build": "Build project"
     },

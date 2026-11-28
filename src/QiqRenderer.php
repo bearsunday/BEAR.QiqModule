@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace BEAR\QiqModule;
 
+use BEAR\Resource\HalLinker;
 use BEAR\Resource\RenderInterface;
+use BEAR\Resource\ResourceLinks;
 use BEAR\Resource\ResourceObject;
 use Qiq\Template;
 use Ray\Aop\WeavedInterface;
@@ -20,9 +22,11 @@ use function substr;
 final class QiqRenderer implements RenderInterface
 {
     private const LENGTH_OF_RESOURCE_DIR = 13;
+    private const LINK_VAR = '_link';
 
     public function __construct(
         private readonly Template $template,
+        private readonly HalLinker $linker,
     ) {
     }
 
@@ -31,7 +35,7 @@ final class QiqRenderer implements RenderInterface
         $template = clone $this->template;
         $this->setView($template, $ro);
         assert(is_array($ro->body) || $ro->body === null);
-        $template->setData($ro->body ?? []);
+        $template->setData((array) $ro->body + [self::LINK_VAR => new ResourceLinks($ro, $this->linker)]);
 
         /** @var string $view */
         $view = ($template)();
