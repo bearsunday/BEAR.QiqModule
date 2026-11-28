@@ -10,7 +10,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- `QiqRenderer` takes `BEAR\Resource\HalLinker`, which `ResourceModule` binds, and requires `bear/resource` ^1.36
+- `QiqRenderer` takes `BEAR\Resource\HalLinker` and requires `bear/resource` ^1.36. `ResourceModule` binds `HalLinker`, so a test that installs `QiqModule` without `ResourceModule` must also install `ResourceModule`
 
 ## [2.1.3] - 2026-11-23
 
