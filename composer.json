@@ -53,6 +53,7 @@
         "cs": "./vendor/bin/phpcs",
         "cs-fix": "./vendor/bin/phpcbf src tests",
         "metrics": "./vendor/bin/phpmetrics --report-html=build/metrics --exclude=Exception src",
+        "phpmd": "./vendor/bin/phpmd analyze src --format text --ruleset ./phpmd.xml",
         "clean": [
             "./vendor/bin/phpstan clear-result-cache",
             "./vendor/bin/psalm --clear-cache"
@@ -86,6 +87,7 @@
         "clean": "Delete tmp files",
         "sa": "Run static analysis",
         "metrics": "Build metrics report",
+        "phpmd": "Run PHP Mess Detector",
         "tests": "Run tests and quality checks",
         "build": "Build project"
     },
