@@ -35,7 +35,7 @@ final class QiqRenderer implements RenderInterface
         $template = clone $this->template;
         $this->setView($template, $ro);
         assert(is_array($ro->body) || $ro->body === null);
-        $template->setData(($ro->body ?? []) + [self::LINK_VAR => new ResourceLinks($ro, $this->linker)]);
+        $template->setData((array) $ro->body + [self::LINK_VAR => new ResourceLinks($ro, $this->linker)]);
 
         /** @var string $view */
         $view = ($template)();
