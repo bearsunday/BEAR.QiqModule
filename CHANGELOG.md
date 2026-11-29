@@ -2,11 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [2.2.0] - 2026-11-29
 
 ### Added
 
-- A template reads the resource's links as `$_link['<rel>']['href']` and `['title']` (`<a href="{{h $_link['next']['href'] }}">`), the strings HAL `_links` carries. A rel the resource does not link throws `LinkException`, also through `??`; `isset($_link['<rel>'])` is true for every rel
+- A template reads the resource's links as `$_link['<rel>']['href']` and `['title']` (`<a href="{{h $_link['next']['href'] }}">`), the strings HAL `_links` carries. A rel the resource does not link throws `LinkException`, also through `??`; `isset($_link['<rel>'])` is true for every rel. `$_link` does not support HEAD yet ([#52](https://github.com/bearsunday/BEAR.QiqModule/pull/52))
 
 ### Changed
 
